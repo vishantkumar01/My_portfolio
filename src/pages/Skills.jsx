@@ -10,7 +10,7 @@ export default function Skills() {
         <div className="container">
           <div className="eyebrow"><b>03</b> — Skills</div>
           <div className="head-grid">
-            <h1 className="h1">Tools I think in.</h1>
+            <h1 className="h1" data-split="words">Tools I think in.</h1>
             <div>
               <p className="lede">A stack chosen for speed, longevity and the freedom to make things feel good.</p>
               <p style={{
@@ -64,7 +64,7 @@ export default function Skills() {
           <div className="cta-panel" style={{ padding: '76px 72px' }} data-reveal>
             <div className="glow" /><div className="glow warm" />
             <div className="eyebrow" style={{ position: 'relative' }}><b>Next</b> — Proof</div>
-            <h2 className="display-2" style={{ fontSize: 62, marginBottom: 34 }}>See these tools<br /><span className="serif grad-text">at work.</span></h2>
+            <h2 className="display-2" data-split="words" style={{ fontSize: 62, marginBottom: 34 }}>See these tools<br /><span className="serif grad-text">at work.</span></h2>
             <div className="cta-actions">
               <Link className="btn btn-primary" to="/projects">View projects <Arrow /></Link>
               <Link className="btn btn-glass" to="/experience">Education &amp; background</Link>

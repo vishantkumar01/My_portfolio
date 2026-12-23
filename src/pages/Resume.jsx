@@ -19,7 +19,7 @@ export default function Resume() {
         <div className="container">
           <div className="eyebrow"><b>06</b> — Résumé</div>
           <div className="res-head-grid">
-            <h1 className="h1">The one-page<br />version.</h1>
+            <h1 className="h1" data-split="words">The one-page<br />version.</h1>
             <div className="res-head-copy">
               <p className="lede">My original résumé, embedded below and available as a real PDF download.</p>
               <div className="res-meta">
@@ -78,7 +78,7 @@ export default function Resume() {
           <div className="cta-panel" style={{ padding: '76px 72px' }} data-reveal>
             <div className="glow" /><div className="glow warm" />
             <div className="eyebrow" style={{ position: 'relative' }}><b>Next</b> — Let's talk</div>
-            <h2 className="display-2" style={{ fontSize: 62, marginBottom: 34 }}>Hiring, or just<br /><span className="serif grad-text">curious?</span></h2>
+            <h2 className="display-2" data-split="words" style={{ fontSize: 62, marginBottom: 34 }}>Hiring, or just<br /><span className="serif grad-text">curious?</span></h2>
             <div className="cta-actions">
               <Link className="btn btn-primary" to="/talk">Talk with me <Arrow /></Link>
               <a className="btn btn-glass btn-dl" href={PDF} download="Vishant_Kumar_Resume.pdf">Download résumé</a>

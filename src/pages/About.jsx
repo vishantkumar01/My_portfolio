@@ -11,7 +11,7 @@ export default function About() {
         <div className="container">
           <div className="eyebrow"><b>02</b> — About</div>
           <div className="head-grid">
-            <h1 className="h1">Full stack,<br />from schema to screen.</h1>
+            <h1 className="h1" data-split="words">Full stack,<br />from schema to screen.</h1>
             <p className="lede">{site.hero.lede}</p>
           </div>
         </div>
@@ -83,7 +83,7 @@ export default function About() {
           <div className="cta-panel" data-reveal>
             <div className="glow" /><div className="glow warm" />
             <div className="eyebrow" style={{ position: 'relative' }}><b>Next</b> — The longer story</div>
-            <h2 className="display-2">Want the longer story?<br /><span className="serif grad-text">Let's talk.</span></h2>
+            <h2 className="display-2" data-split="words">Want the longer story?<br /><span className="serif grad-text">Let's talk.</span></h2>
             <div className="cta-actions">
               <Link className="btn btn-primary" to="/talk">Talk with me <Arrow /></Link>
               <Link className="btn btn-glass" to="/resume">See my résumé</Link>

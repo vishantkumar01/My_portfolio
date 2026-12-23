@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SceneFallback from '../three/SceneFallback';
 import { Arrow } from '../components/ui/Icons';
 import { ProjectPreview } from '../components/projects/ProjectPreview';
 import { homeWork, marqueeTech, projects, site, stats } from '../data/portfolio';
+import { gsap, useGSAP } from '../animations/gsap';
 
 const HeroScene = lazy(() => import('../three/HeroScene'));
 
@@ -35,11 +36,42 @@ function TechMarquee() {
 
 export default function Home() {
   const clock = useIndiaTime();
+  const heroRef = useRef(null);
   const [featured, second, third] = homeWork.map((id) => projects.find((p) => p.id === id));
+
+  useGSAP(() => {
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const compact = window.matchMedia('(max-width: 820px)').matches;
+    if (!fine || reduced || compact) return undefined;
+
+    let current = null;
+    let xTo;
+    let yTo;
+    const move = (event) => {
+      const scene = heroRef.current?.querySelector('.scene-shell');
+      if (!scene) return;
+      if (scene !== current) {
+        current = scene;
+        xTo = gsap.quickTo(scene, 'x', { duration: 0.7, ease: 'power3.out' });
+        yTo = gsap.quickTo(scene, 'y', { duration: 0.7, ease: 'power3.out' });
+      }
+      xTo((event.clientX / window.innerWidth - 0.5) * 14);
+      yTo((event.clientY / window.innerHeight - 0.5) * 10);
+    };
+    window.addEventListener('mousemove', move, { passive: true });
+    return () => {
+      window.removeEventListener('mousemove', move);
+      if (current) {
+        gsap.killTweensOf(current);
+        gsap.set(current, { clearProps: 'x,y' });
+      }
+    };
+  }, { scope: heroRef });
 
   return (
     <>
-      <section className="hero">
+      <section className="hero" ref={heroRef}>
         <div className="container hero-grid">
           <div className="hero-copy">
             <div className="hero-eyebrow">
@@ -47,9 +79,7 @@ export default function Home() {
               <span className="sep" />
               <span className="mono-label">{site.role}</span>
             </div>
-            <h1 className="display-1">
-              {site.name}<span className="dot-ion">.</span>
-            </h1>
+            <h1 className="display-1" data-split="chars">{site.name}<span className="dot-ion">.</span></h1>
             <p className="hero-lede">{site.hero.lede}</p>
             <p className="hero-desc">{site.hero.desc}</p>
             <div className="hero-cta">
@@ -83,7 +113,7 @@ export default function Home() {
         <div className="container work-grid">
           <aside className="work-rail" data-reveal>
             <div className="eyebrow"><b>02</b> — Selected work</div>
-            <h2 className="h2">Work that earns its place.</h2>
+            <h2 className="h2" data-split="words">Work that earns its place.</h2>
             <p>Selected projects that show what I build: full-stack apps, REST APIs and Django backends.</p>
             <Link className="tlink" to="/projects">All projects <Arrow /></Link>
           </aside>
@@ -143,7 +173,7 @@ export default function Home() {
           </div>
           <div className="about-copy" data-reveal>
             <div className="eyebrow"><b>03</b> — About</div>
-            <h2 className="h2">Full stack,<br />end to end.</h2>
+            <h2 className="h2" data-split="words">Full stack,<br />end to end.</h2>
             <p className="lede">{site.hero.lede}</p>
             <p className="muted">
               {site.hero.desc}
@@ -165,7 +195,7 @@ export default function Home() {
           <div className="cta-panel" data-reveal>
             <div className="glow" /><div className="glow warm" />
             <div className="eyebrow" style={{ position: 'relative' }}><b>04</b> — Next</div>
-            <h2 className="display-2">Let's build something<br /><span className="serif grad-text">quiet and loud.</span></h2>
+            <h2 className="display-2" data-split="words">Let's build something<br /><span className="serif grad-text">quiet and loud.</span></h2>
             <div className="cta-actions">
               <a className="email-link" href={`mailto:${site.email}`}>{site.email}</a>
               <Link className="btn btn-primary" to="/contact">Start a project <Arrow /></Link>

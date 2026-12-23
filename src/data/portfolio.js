@@ -63,7 +63,6 @@ export const projects = [
     short: 'Track income, expenses, budgets and downloadable financial reports.',
     description: 'SpendWise is a full-stack personal finance tracker built with Django and React. It helps users manage income, expenses, monthly budgets, category trends, account balances, and downloadable financial reports. Includes secure email-based authentication and profile management, a dashboard with summary cards, charts and recent transactions, category-level budget editing, light and dark themes, and a Downloads tab for custom date-range PDF and Excel reports.',
     archiveDescription: 'React · Django · MongoDB Atlas · Recharts · jsPDF · SheetJS',
-    stack: ['React 18', 'Vite 5', 'React Router 6', 'Recharts', 'jsPDF', 'SheetJS (xlsx)', 'Python', 'Django', 'MongoDB Atlas'],
     tags: ['React.js', 'Django', 'MongoDB', 'Recharts'],
     filter: 'fullstack',
     live: '',
@@ -87,7 +86,6 @@ export const projects = [
     short: 'A full-stack store with auth, categories, cart and checkout.',
     description: 'A full-stack e-commerce website built using React.js, Tailwind CSS, Django and Python. Features include user authentication, product categories, product details, a shopping cart, checkout, responsive UI, and backend integration for a smooth online shopping experience.',
     archiveDescription: 'React.js · Tailwind CSS · React Router · Django · Python',
-    stack: ['React.js', 'React Router', 'Tailwind CSS', 'Django', 'Python'],
     tags: ['React.js', 'Django', 'Tailwind CSS', 'Auth'],
     filter: 'fullstack',
     live: '',
@@ -112,7 +110,6 @@ export const projects = [
     short: 'Per-user tasks with CRUD, status, priority and due dates.',
     description: 'Developed a task manager with full CRUD, status tracking, and per-user priority and due-date features. Secured user data with JWT authentication, protected routes, and middleware for request validation. Built Django REST APIs backed by MongoDB to store and manage user and task data.',
     archiveDescription: 'React.js · Context API · Tailwind CSS · Django · MongoDB · JWT',
-    stack: ['React.js', 'Context API', 'Tailwind CSS', 'Python', 'Django', 'MongoDB', 'JWT'],
     tags: ['React.js', 'Django', 'MongoDB', 'JWT'],
     filter: 'fullstack',
     live: '',
@@ -131,7 +128,6 @@ export const projects = [
     short: 'A responsive storefront with client-side routing and local login state.',
     description: 'Developed a responsive e-commerce frontend with product listings, product details, and category navigation. Implemented client-side routing with React Router and login functionality using LocalStorage. Used conditional rendering to display different pages based on user authentication status.',
     archiveDescription: 'JavaScript · React.js · React Router · LocalStorage · Tailwind CSS',
-    stack: ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'React Router', 'LocalStorage', 'Tailwind CSS'],
     tags: ['React.js', 'React Router', 'Tailwind CSS'],
     filter: 'frontend',
     live: '',
@@ -150,7 +146,6 @@ export const projects = [
     short: 'An MVT application with admin, validation and Django auth.',
     description: "Built a Django app using the MVT architecture with models, views, templates, and an admin panel. Implemented CRUD operations, form validation, and user authentication using Django's built-in tools.",
     archiveDescription: 'Python · Django · Django ORM · HTML5 · CSS3',
-    stack: ['Python', 'Django', 'Django ORM', 'SQL', 'HTML5', 'CSS3'],
     tags: ['Python', 'Django', 'HTML5'],
     filter: 'backend',
     live: '',
@@ -179,17 +174,11 @@ export const stats = [
   { value: '02', label: 'SQL & NoSQL databases' },
 ];
 
-// No dated chapters in the source résumé; hidden until provided.
-export const aboutChapters = [];
-export const interests = [];
-
 export const education = [
   {
     year: '2023 — 2026',
     degree: 'Bachelor of Computer Applications (BCA)',
     school: 'Saharanpur Institute of Advanced Studies',
-    meta: '2023 – 2026',
-    score: '',
   },
 ];
 
@@ -198,31 +187,26 @@ export const skillGroups = [
     key: 'fe', num: '01 — FRONTEND', icon: 'code', title: 'Frontend',
     blurb: 'Responsive interfaces built with React and Tailwind CSS.',
     skills: ['React.js', 'Redux', 'Context API', 'React Router', 'Tailwind CSS', 'Responsive Design'],
-    extras: [],
   },
   {
     key: 'be', num: '02 — BACKEND', icon: 'server', title: 'Backend',
     blurb: 'RESTful APIs and Django services.',
     skills: ['Django', 'REST API Design', 'Middleware', 'MVT Architecture', 'Django Admin'],
-    extras: [],
   },
   {
     key: 'db', num: '03 — DATABASE', icon: 'db', title: 'Databases',
     blurb: 'SQL and NoSQL data modelling.',
     skills: ['PostgreSQL', 'MongoDB'],
-    extras: [],
   },
   {
     key: 'auth', num: '04 — AUTH & SECURITY', icon: 'spark', title: 'Auth & security',
     blurb: 'Protected routes and role-based access control.',
     skills: ['JWT', 'Secure Password Hashing', 'Role-Based Access Control', 'Protected Routes'],
-    extras: [],
   },
   {
     key: 'tools', num: '05 — TOOLS', icon: 'pen', title: 'Tools',
     blurb: 'The everyday toolkit.',
     skills: ['Git', 'GitHub', 'Postman', 'Node.js (React tooling)', 'NPM', 'VS Code'],
-    extras: [],
   },
 ];
 
@@ -234,11 +218,6 @@ export const signatureStack = [
   { short: 'Jw', label: 'JWT' },
 ];
 
-// Not described in the source résumé; hidden until provided.
-export const processSteps = [];
-export const experience = [];
-export const achievements = [];
-
 export const talkCollab = [
   { n: '01', title: 'Freelance', text: 'A focused website, product or feature — scoped clearly, shipped on time.', on: true },
   { n: '02', title: 'Full-time', text: 'Joining a product team that cares about craft on both sides of the stack.' },
@@ -248,5 +227,3 @@ export const talkCollab = [
 
 export const projectTypes = ['Website', 'Web app', 'Backend / API', 'Something else'];
 
-// Awaiting answers written in Vishant's own words.
-export const contactFaqs = [];

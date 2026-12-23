@@ -9,7 +9,7 @@ export default function Experience() {
           <div className="eyebrow"><b>05</b> — Experience</div>
           <div className="head-grid">
             <div>
-              <h1 className="h1">The background<br />behind the build.</h1>
+              <h1 className="h1" data-split="words">The background<br />behind the build.</h1>
               <div className="exp-head-stats">
                 {stats.slice(0, 3).map((stat) => (
                   <div key={stat.label}><b>{stat.value}</b><span>{stat.label}</span></div>
@@ -27,7 +27,7 @@ export default function Experience() {
       <section className="section-tight" style={{ paddingTop: 16 }}>
         <div className="container">
           <div className="eyebrow"><b>Education</b> — Foundations</div>
-          <h2 className="h2" style={{ marginBottom: 36, maxWidth: '14ch' }}>Where it started.</h2>
+          <h2 className="h2" data-split="words" style={{ marginBottom: 36, maxWidth: '14ch' }}>Where it started.</h2>
           <div className="two-col">
             {education.map((item) => (
               <div className="plain-card" key={item.degree} data-reveal>

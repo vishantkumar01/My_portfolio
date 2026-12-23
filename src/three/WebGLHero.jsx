@@ -67,14 +67,18 @@ function OrbitalObject({ tier }) {
     // Half-rate animation on the lightweight tier.
     if (isLite && (tick.current += 1) % 2 !== 0) return;
 
+    const dt = Math.min(delta, 0.05);
+    const damp = 1 - Math.exp(-dt * (isLite ? 3 : 3.5));
+    const t = state.clock.elapsedTime;
     const targetX = state.pointer.y * 0.16;
     const targetY = state.pointer.x * 0.22;
-    group.current.rotation.x += (targetX - group.current.rotation.x) * 0.045;
-    group.current.rotation.y += (targetY - group.current.rotation.y) * 0.045;
-    group.current.position.y = Math.sin(state.clock.elapsedTime * 0.55) * 0.045;
+    group.current.rotation.x += (targetX - group.current.rotation.x) * damp;
+    group.current.rotation.y += (targetY - group.current.rotation.y) * damp;
+    group.current.position.y = Math.sin(t * 0.55) * (isLite ? 0.03 : 0.045);
+    if (!isLite) group.current.scale.setScalar(1 + Math.sin(t * 0.45) * 0.008);
 
     ringRefs.current.forEach((mesh, index) => {
-      if (mesh) mesh.rotation.z += delta * resources.rings[index].speed;
+      if (mesh) mesh.rotation.z += dt * resources.rings[index].speed;
     });
   });
 
@@ -111,7 +115,7 @@ function OrbitalObject({ tier }) {
   );
 }
 
-function ParticleField({ count, radius, depth, size, color, opacity, speed }) {
+function ParticleField({ count, radius, depth, size, color, opacity, speed, parallax = 0 }) {
   const ref = useRef(null);
   const { geo, mat } = useMemo(() => {
     const positions = new Float32Array(count * 3);
@@ -136,8 +140,15 @@ function ParticleField({ count, radius, depth, size, color, opacity, speed }) {
   }, [count, radius, depth, size, color, opacity]);
 
   useEffect(() => () => { geo.dispose(); mat.dispose(); }, [geo, mat]);
-  useFrame((_, delta) => {
-    if (ref.current) ref.current.rotation.y += delta * speed;
+  useFrame((state, delta) => {
+    if (!ref.current) return;
+    const dt = Math.min(delta, 0.05);
+    ref.current.rotation.y += dt * speed;
+    if (parallax) {
+      const damp = 1 - Math.exp(-dt * 2);
+      ref.current.position.x += (state.pointer.x * parallax - ref.current.position.x) * damp;
+      ref.current.position.y += (state.pointer.y * parallax * 0.6 - ref.current.position.y) * damp;
+    }
   });
 
   return <points ref={ref} geometry={geo} material={mat} dispose={null} />;
@@ -160,8 +171,8 @@ export default function WebGLHero({ tier, active }) {
         <OrbitalObject tier={tier} />
         {!isLite && (
           <>
-            <ParticleField count={16} radius={2.2} depth={1.6} size={0.035} color="#aab4ff" opacity={0.55} speed={0.05} />
-            <ParticleField count={70} radius={9} depth={16} size={0.03} color="#c8ceff" opacity={0.45} speed={0.02} />
+            <ParticleField count={16} radius={2.2} depth={1.6} size={0.035} color="#aab4ff" opacity={0.55} speed={0.05} parallax={0.12} />
+            <ParticleField count={70} radius={9} depth={16} size={0.03} color="#c8ceff" opacity={0.45} speed={0.02} parallax={0.25} />
           </>
         )}
       </Suspense>

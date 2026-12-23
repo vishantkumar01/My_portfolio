@@ -64,7 +64,7 @@ export default function Projects() {
         <div className="container">
           <div className="eyebrow"><b>04</b> — Selected work</div>
           <div className="head-row">
-            <h1 className="h1">Selected work,<br />React &amp; Django.</h1>
+            <h1 className="h1" data-split="words">Selected work,<br />React &amp; Django.</h1>
             <div className="filters" role="tablist" aria-label="Filter projects">
               {projectFilters.map((item) => (
                 <button
@@ -229,7 +229,7 @@ export default function Projects() {
           <div className="cta-panel" style={{ padding: '76px 72px' }} data-reveal>
             <div className="glow" /><div className="glow warm" />
             <div className="eyebrow" style={{ position: 'relative' }}><b>Next</b> — Your project</div>
-            <h2 className="display-2" style={{ fontSize: 62, marginBottom: 34 }}>Have something<br />in <span className="serif grad-text">mind?</span></h2>
+            <h2 className="display-2" data-split="words" style={{ fontSize: 62, marginBottom: 34 }}>Have something<br />in <span className="serif grad-text">mind?</span></h2>
             <div className="cta-actions">
               <Link className="btn btn-primary" to="/talk">Talk with me <Arrow /></Link>
               <Link className="btn btn-glass" to="/contact">Send a message</Link>

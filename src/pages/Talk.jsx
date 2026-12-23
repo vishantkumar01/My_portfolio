@@ -24,9 +24,9 @@ export default function Talk() {
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="eyebrow"><b>07</b> — Talk with me</div>
           <h1 className="talk-title">
-            <span className="line">Have an idea?</span>
-            <span className="line">Let's make it</span>
-            <span className="line"><span className="serif grad-text">happen.</span></span>
+            <span className="line" data-split="words">Have an idea?</span>
+            <span className="line" data-split="words">Let's make it</span>
+            <span className="line" data-split="words"><span className="serif grad-text">happen.</span></span>
           </h1>
         </div>
       </div>
@@ -44,7 +44,7 @@ export default function Talk() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 32, marginBottom: 34, flexWrap: 'wrap' }}>
             <div>
               <div className="eyebrow"><b>Ways to work together</b></div>
-              <h2 className="h2" style={{ maxWidth: '14ch' }}>Pick a starting point.</h2>
+              <h2 className="h2" data-split="words" style={{ maxWidth: '14ch' }}>Pick a starting point.</h2>
             </div>
             <p className="muted" style={{ maxWidth: '34ch', fontSize: 15.5 }}>No pitch deck needed. Tell me what you're making and where it's stuck.</p>
           </div>

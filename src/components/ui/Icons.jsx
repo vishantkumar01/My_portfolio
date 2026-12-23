@@ -136,4 +136,3 @@ export function ChatIcon({ className, ...props }) {
   );
 }
 
-// icon maps live in ./iconMaps.js to keep this file component-only

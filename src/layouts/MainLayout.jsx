@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from '../components/navbar/Navbar';
 import Footer from '../components/footer/Footer';
@@ -16,14 +16,24 @@ const titles = {
   '/contact': 'Contact',
 };
 
+function RouteReady({ pathname, onReady }) {
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => onReady());
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname, onReady]);
+  return null;
+}
+
 export default function MainLayout() {
   const mainRef = useRef(null);
   const location = useLocation();
   const pathname = location.pathname;
+  const [contentKey, setContentKey] = useState(0);
+  const onContentReady = useCallback(() => setContentKey((key) => key + 1), []);
 
   useLenis();
-  usePageAnimations(mainRef, pathname);
-  useMagnetic(pathname);
+  usePageAnimations(mainRef, contentKey);
+  useMagnetic(`${pathname}:${contentKey}`);
 
   useEffect(() => {
     document.title = `NOCTURNE — ${titles[pathname] || 'Portfolio'}`;
@@ -39,6 +49,7 @@ export default function MainLayout() {
       <Navbar />
       <main className="page active" id="main" ref={mainRef}>
         <Suspense fallback={<div className="route-loading" role="status" aria-live="polite"><span>Loading…</span></div>}>
+          <RouteReady pathname={pathname} onReady={onContentReady} />
           <Outlet />
         </Suspense>
       </main>

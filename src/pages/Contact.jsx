@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { ArrowUpRight } from '../components/ui/Icons';
 import { contactIcons } from '../components/ui/iconMaps';
-import { contactFaqs, projectTypes, site } from '../data/portfolio';
+import { projectTypes, site } from '../data/portfolio';
 
 const initialForm = {
   name: '',
@@ -26,7 +26,6 @@ export default function Contact() {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
-  const [openFaq, setOpenFaq] = useState(0);
   const [submitted, setSubmitted] = useState(false);
   const [mailto, setMailto] = useState('');
   const formRef = useRef(null);
@@ -99,7 +98,7 @@ export default function Contact() {
         <div className="container">
           <div className="eyebrow"><b>08</b> — Contact</div>
           <div className="head-grid">
-            <h1 className="h1">Let's talk.</h1>
+            <h1 className="h1" data-split="words">Let's talk.</h1>
             <div>
               <p className="lede">Tell me what you're building. I read every message myself.</p>
               <span className="avail" style={{ marginTop: 20 }}><i />{site.availability}</span>
@@ -276,27 +275,6 @@ export default function Contact() {
                 </form>
               )}
             </div>
-          </div>
-
-          <div className="faq">
-            {contactFaqs.map((faq, index) => {
-              const open = openFaq === index;
-              return (
-                <div className={`faq-item${open ? ' open' : ''}`} key={faq.q}>
-                  <button
-                    className="faq-q"
-                    type="button"
-                    aria-expanded={open}
-                    aria-controls={`faq-answer-${index}`}
-                    onClick={() => setOpenFaq(open ? -1 : index)}
-                  >
-                    {faq.q}
-                    <span className="pm">{open ? '−' : '+'}</span>
-                  </button>
-                  <div className="faq-a" id={`faq-answer-${index}`}>{faq.a}</div>
-                </div>
-              );
-            })}
           </div>
         </div>
       </section>
