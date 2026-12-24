@@ -82,24 +82,6 @@ export function PrismPreview({ url = 'project / preview' }) {
   );
 }
 
-export function OrbitPreview({ url = 'project / preview' }) {
-  return (
-    <div className="pv pv-orbit">
-      <ShotBar url={url} />
-      <div className="pv-orbit-copy">
-        <small>{url.split(' / ')[0]}</small>
-        <b>Full-stack product preview.</b>
-        <p>React.js and Django, end to end.</p>
-        <span className="pv-chip">Preview</span>
-      </div>
-      <div className="pv-orbit-ui">
-        <i className="row on" /><i className="row" />
-        <div className="tilebox"><i /><i /><i /><i /></div>
-      </div>
-    </div>
-  );
-}
-
 export function PolarPreview({ url = 'project / preview' }) {
   return (
     <div className="pv pv-polar">
@@ -122,7 +104,6 @@ const previews = {
   ledger: LedgerPreview,
   atlas: AtlasPreview,
   prism: PrismPreview,
-  orbit: OrbitPreview,
   polar: PolarPreview,
 };
 

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowUpRight } from '../components/ui/Icons';
 import { contactIcons } from '../components/ui/iconMaps';
 import { projectTypes, site } from '../data/portfolio';
@@ -22,6 +22,16 @@ function validate(form) {
   return errors;
 }
 
+const gmailCompose = `https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}`;
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.location)}`;
+
+const infos = [
+  { icon: 'mail', label: 'Email', value: site.email, note: 'Best for project enquiries', href: gmailCompose, external: true, fallback: `mailto:${site.email}` },
+  { icon: 'phone', label: 'Phone', value: site.phone, note: 'Call or message me directly', href: 'tel:+919068645897' },
+  { icon: 'chat', label: 'WhatsApp', value: 'Chat on WhatsApp', note: 'Direct message, no sign-up needed', href: site.whatsapp, external: true },
+  { icon: 'pin', label: 'Location', value: site.location, note: site.timezone, href: mapsUrl, external: true },
+];
+
 export default function Contact() {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
@@ -29,13 +39,6 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [mailto, setMailto] = useState('');
   const formRef = useRef(null);
-
-  const infos = useMemo(() => [
-    { icon: 'mail', label: 'Email', value: site.email, note: 'Best for project enquiries', href: `mailto:${site.email}` },
-    { icon: 'phone', label: 'Phone', value: site.phone, note: 'Call or message me directly', href: `tel:+919068645897` },
-    { icon: 'chat', label: 'WhatsApp', value: 'Chat on WhatsApp', note: 'Direct message, no sign-up needed', href: site.whatsapp, external: true },
-    { icon: 'pin', label: 'Location', value: site.location, note: site.timezone },
-  ], []);
 
   const update = (field, value) => {
     const next = { ...form, [field]: value };
@@ -118,8 +121,13 @@ export default function Contact() {
                     <span className="ic"><Icon /></span>
                     <div>
                       <small>{info.label}</small>
-                      {info.href ? <b><a href={info.href} {...(info.external ? { target: '_blank', rel: 'noreferrer' } : {})}>{info.value}</a></b> : <b>{info.value}</b>}
-                      <span>{info.note}</span>
+                      <b>
+                        <a className="info-link" href={info.href} {...(info.external ? { target: '_blank', rel: 'noreferrer' } : {})}>{info.value}</a>
+                      </b>
+                      <span>
+                        {info.note}
+                        {info.fallback && <> · <a className="info-fallback" href={info.fallback}>Email app</a></>}
+                      </span>
                     </div>
                   </div>
                 );

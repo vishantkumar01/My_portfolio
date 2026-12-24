@@ -1,5 +1,5 @@
 /**
- * NOCTURNE — central content source for Vishant Kumar.
+ * VishantDevX — central content source for Vishant Kumar.
  *
  * Identity and contact details were supplied directly by Vishant.
  * Professional content is sourced from vishant_kumar.pdf and verified GitHub
@@ -9,7 +9,8 @@
 export const site = {
   placeholder: false,
   name: 'Vishant Kumar',
-  monogram: 'VK',
+  brand: 'VishantDevX',
+  monogram: 'VDX',
   logoLetter: 'V',
   role: 'Full Stack Developer | React.js & Django',
   email: 'vishantkumar.dev@gmail.com',
@@ -22,10 +23,10 @@ export const site = {
   responseTime: '',
   resumeUpdated: '',
   hero: {
-    lede: 'Full Stack Developer | React.js & Django.',
+    lede: 'Code. Create. Evolve.',
     desc: 'Full Stack Developer (BCA, 2026) who builds responsive web applications and RESTful APIs using React.js, Django, and MongoDB/PostgreSQL. Delivered 4 projects featuring JWT authentication, role-based access control, protected routes, and complete CRUD workflows.',
   },
-  footerBlurb: 'Full Stack Developer building responsive web applications and RESTful APIs with React.js and Django.',
+  footerBlurb: 'Code. Create. Evolve.',
   socials: [
     { label: 'GitHub', handle: '@vishantkumar01', url: 'https://github.com/vishantkumar01' },
     { label: 'LinkedIn', handle: '/in/vishant-kumar-261158422', url: 'https://www.linkedin.com/in/vishant-kumar-261158422' },

@@ -17,7 +17,7 @@ function BandGroup() {
 }
 
 export default function Footer() {
-  const wordmark = site.name.toUpperCase();
+  const wordmark = site.brand.toUpperCase();
 
   const backToTop = () => {
     if (window.__lenis) window.__lenis.scrollTo(0);

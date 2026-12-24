@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 function manualChunks(id) {
   if (!id.includes('node_modules')) return undefined;
   const path = id.replace(/\\/g, '/');
-  if (/\/node_modules\/(three|@react-three|three-stdlib|@use-gesture|zustand|maath|meshline|react-reconciler|suspend-react|its-fine|@types\/three)\//.test(path)) {
+  if (/\/node_modules\/(three|@react-three|react-reconciler)\//.test(path)) {
     return 'three-vendor';
   }
   if (path.includes('/node_modules/gsap/') || path.includes('/node_modules/@gsap/')) {

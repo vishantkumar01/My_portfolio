@@ -56,7 +56,7 @@ export default function Loader() {
       </div>
       <div className="loader-meta">
         <span>Loading experience</span>
-        <span>NOCTURNE — Portfolio</span>
+        <span>VishantDevX | Full Stack Developer</span>
       </div>
       <div className="loader-panels" aria-hidden="true">
         <i className="loader-panel" />

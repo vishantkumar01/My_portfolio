@@ -32,8 +32,7 @@ export default function Projects() {
   const shotIndex = Math.min(activeShot, Math.max((selected?.screenshots?.length || 1) - 1, 0));
 
   const visible = useMemo(() => {
-    // "All" mirrors the approved mockup grid; the featured project is shown above it.
-    const gridProjects = projects.filter((project) => !project.featured && (filter !== 'all' || !project.archiveOnly));
+    const gridProjects = projects.filter((project) => !project.featured);
     return filter === 'all' ? gridProjects : gridProjects.filter((project) => project.filter === filter);
   }, [filter]);
 

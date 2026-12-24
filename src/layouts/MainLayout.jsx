@@ -5,17 +5,6 @@ import Footer from '../components/footer/Footer';
 import { useLenis, useMagnetic, usePageAnimations } from '../hooks';
 import { ScrollTrigger } from '../animations/gsap';
 
-const titles = {
-  '/': 'Home',
-  '/about': 'About',
-  '/skills': 'Skills',
-  '/projects': 'Projects',
-  '/experience': 'Experience',
-  '/resume': 'Résumé',
-  '/talk': 'Talk with me',
-  '/contact': 'Contact',
-};
-
 function RouteReady({ pathname, onReady }) {
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => onReady());
@@ -36,7 +25,7 @@ export default function MainLayout() {
   useMagnetic(`${pathname}:${contentKey}`);
 
   useEffect(() => {
-    document.title = `NOCTURNE — ${titles[pathname] || 'Portfolio'}`;
+    document.title = 'VishantDevX | Full Stack Developer';
     if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
     else window.scrollTo(0, 0);
     const timer = window.setTimeout(() => ScrollTrigger.refresh(), 140);
